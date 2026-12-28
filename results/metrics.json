@@ -1,0 +1,158 @@
+{
+  "task": "Forecast total hourly city demand 24h ahead (day-ahead); features use only information available at t-24h",
+  "dataset": {
+    "name": "Power Consumption of Tetouan City (UCI ML Repository, id 849)",
+    "doi": "10.24432/C5B034",
+    "licence": "CC BY 4.0",
+    "raw_rows_10min": 52416,
+    "hourly_rows": 8736,
+    "period": [
+      "2017-01-01 00:00:00",
+      "2017-12-30 23:00:00"
+    ],
+    "target": "sum of Zone 1+2+3 power consumption, hourly mean",
+    "units_note": "UCI page does not state units; values are on a kW scale for a city of this size and are reported here as 'reported units'",
+    "demand_mean": 71222.88586428425,
+    "demand_min": 37407.598328,
+    "demand_max": 133129.82608
+  },
+  "splits_temporal": {
+    "train": {
+      "rows": 5880,
+      "start": "2017-01-15 00:00:00",
+      "end": "2017-09-16 23:00:00"
+    },
+    "validation": {
+      "rows": 1260,
+      "start": "2017-09-17 00:00:00",
+      "end": "2017-11-08 11:00:00"
+    },
+    "test": {
+      "rows": 1260,
+      "start": "2017-11-08 12:00:00",
+      "end": "2017-12-30 23:00:00"
+    }
+  },
+  "features": [
+    "lag_24h",
+    "lag_48h",
+    "lag_72h",
+    "lag_96h",
+    "lag_168h",
+    "lag_336h",
+    "rolling_mean_24h",
+    "rolling_mean_168h",
+    "rolling_std_24h",
+    "diff_day",
+    "diff_week",
+    "temperature_lag24h",
+    "humidity_lag24h",
+    "wind_speed_lag24h",
+    "general_diffuse_lag24h",
+    "diffuse_lag24h",
+    "temperature_rolling_mean_24h",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "doy_sin",
+    "doy_cos",
+    "is_weekend"
+  ],
+  "validation_candidate_scores": {
+    "hgb_direct_shallow": {
+      "mae": 1422.7793806863872,
+      "rmse": 1947.97888012723,
+      "mape_pct": 2.187145799233358,
+      "bias": 102.04714749582216
+    },
+    "hgb_direct_default": {
+      "mae": 1482.0949211489972,
+      "rmse": 1990.341954123237,
+      "mape_pct": 2.259054555780228,
+      "bias": -49.88723229540093
+    },
+    "hgb_delta_shallow": {
+      "mae": 1428.9477818624716,
+      "rmse": 1886.7632554945403,
+      "mape_pct": 2.1939041510250217,
+      "bias": 34.23086302665059
+    },
+    "hgb_delta_default": {
+      "mae": 1349.1083429585683,
+      "rmse": 1803.1648110422743,
+      "mape_pct": 2.0628575806016185,
+      "bias": 220.27376600582252
+    }
+  },
+  "selected_model": "hgb_delta_default",
+  "selected_params": {
+    "max_iter": 500,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 0.1
+  },
+  "selected_target_mode": "delta",
+  "validation_metrics_refit_model_note": "validation metrics below are for baselines only; candidate scores above come from models trained on the train split only",
+  "test_metrics": {
+    "persistence_lag24h": {
+      "mae": 2106.6792921477518,
+      "rmse": 3247.6581228215086,
+      "mape_pct": 3.3721455198415935,
+      "bias": 20.55688848240736
+    },
+    "seasonal_naive_lag168h": {
+      "mae": 2045.3007125436516,
+      "rmse": 2915.6354563154187,
+      "mape_pct": 3.2124761596773874,
+      "bias": -58.23091620185199
+    },
+    "gradient_boosting": {
+      "mae": 1500.8631003739058,
+      "rmse": 2108.614483730618,
+      "mape_pct": 2.370172299714686,
+      "bias": 407.45021467065664
+    }
+  },
+  "validation_baseline_metrics": {
+    "persistence_lag24h": {
+      "mae": 2055.5274441156084,
+      "rmse": 3051.882966891664,
+      "mape_pct": 3.211353075267725,
+      "bias": 60.384398989418024
+    },
+    "seasonal_naive_lag168h": {
+      "mae": 1801.325012928175,
+      "rmse": 2350.678906604663,
+      "mape_pct": 2.7706560676033893,
+      "bias": 760.5642894908732
+    }
+  },
+  "permutation_importance_val_mae_increase": {
+    "dow_sin": 554.2251098511834,
+    "dow_cos": 278.7270768660039,
+    "hour_cos": 237.54902401354434,
+    "diff_day": 236.09823000566925,
+    "diff_week": 229.48411909031998,
+    "rolling_mean_24h": 58.68418716053971,
+    "temperature_rolling_mean_24h": 36.59043862718268,
+    "lag_96h": 25.994725517404824,
+    "diffuse_lag24h": 24.604751436850847,
+    "hour_sin": 21.34558971049996,
+    "lag_24h": 18.178093148353035,
+    "general_diffuse_lag24h": 8.801476613103977,
+    "lag_336h": 6.972276703888565,
+    "lag_72h": 6.702844115243079,
+    "lag_48h": 4.303101713983869,
+    "is_weekend": 4.091559971194011,
+    "temperature_lag24h": 1.2201140591761033,
+    "doy_cos": 0.2447571543918457,
+    "humidity_lag24h": -6.924339891276395,
+    "rolling_std_24h": -7.551101180784099,
+    "lag_168h": -7.981137537170525,
+    "wind_speed_lag24h": -8.014723060531333,
+    "doy_sin": -11.374064357755788,
+    "rolling_mean_168h": -32.64280731602044
+  }
+}
